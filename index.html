@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄 Weihnachtsplan 2026</title>
+  <style>
+    :root{--bg:#F4F2ED;--card:#fff;--hdr:#1B4332;--pri:#2D6A4F;--text:#1A1A1A;--text2:#4B5563;--muted:#9CA3AF;--border:#E5E1D8;--shadow:0 1px 3px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);--r:13px;--cc:#EEF4FF;--ck:#FDF0F7;--cb:#EDFAF3;--ce:#FEFCE8}
+    @media(prefers-color-scheme:dark){:root{--bg:#0D1912;--card:#172217;--text:#EEF4EE;--text2:#9CA3AF;--muted:#6B7280;--border:#2A3D2A;--cc:#0D1A2D;--ck:#251020;--cb:#0A1E12;--ce:#1D1500}}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100dvh;overflow:hidden;overscroll-behavior:none}
+    .hdr{background:var(--hdr);color:#fff;padding:13px 16px 10px;flex-shrink:0;position:relative}
+    .hdr h1{font-size:18px;font-weight:700;letter-spacing:-.3px}
+    .hdr-sub{font-size:11px;opacity:.6;margin-top:1px}
+    .prog{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.12)}
+    .prog-f{height:100%;background:#74C69D;transition:width .4s;border-radius:0 2px 2px 0}
+    .sticky{flex-shrink:0}
+    .day-nav,.pf{display:flex;gap:5px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;background:var(--card)}
+    .day-nav{border-bottom:1px solid var(--border)}
+    .pf{border-bottom:2px solid var(--border)}
+    .day-nav::-webkit-scrollbar,.pf::-webkit-scrollbar{display:none}
+    .chip{flex-shrink:0;padding:5px 11px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .14s}
+    .chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+    .chip.today{font-weight:700}
+    .car{flex:1;min-height:0;display:flex;overflow-x:scroll;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .car::-webkit-scrollbar{display:none}
+    .dpanel{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;min-height:0}
+    .phdr{padding:14px 14px 6px}
+    .phdr h2{font-size:16px;font-weight:700}
+    .pstats{font-size:11px;color:var(--muted);margin-top:2px;min-height:16px}
+    .tlist{padding:0 10px;display:flex;flex-direction:column;gap:7px}
+    .tcard{border-radius:var(--r);padding:11px 12px 11px 10px;display:flex;align-items:flex-start;gap:10px;box-shadow:var(--shadow);transition:opacity .2s;background:var(--card)}
+    .tcard.done{opacity:.38}
+    .tcard.c-clemens{background:var(--cc)}
+    .tcard.c-kathi,.tcard.c-frau{background:var(--ck)}
+    .tcard.c-beide,.tcard.c-gemeinsam{background:var(--cb)}
+    .tcard.c-einer{background:var(--ce)}
+    .cb{width:22px;height:22px;min-width:22px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .14s;margin-top:1px;background:rgba(255,255,255,.5);outline:none;flex-shrink:0}
+    .cb:focus-visible{box-shadow:0 0 0 3px rgba(45,106,79,.3)}
+    .cb.checked{background:var(--pri);border-color:var(--pri)}
+    .cb svg{opacity:0;transition:opacity .14s}
+    .cb.checked svg{opacity:1}
+    .tbody{flex:1;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .ttitle{font-size:14px;font-weight:500;line-height:1.35;word-break:break-word}
+    .tcard.done .ttitle{text-decoration:line-through;color:var(--muted)}
+    .tmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;align-items:center}
+    .badge{font-size:11px;font-weight:600;padding:2px 7px;border-radius:20px}
+    .bc{background:rgba(59,130,246,.15);color:#1E40AF}
+    .bf{background:rgba(236,72,153,.12);color:#9D174D}
+    .bg{background:rgba(34,197,94,.15);color:#065F46}
+    .be{background:rgba(234,179,8,.18);color:#78350F}
+    .dur{font-size:11px;color:var(--muted)}
+    .del{background:none;border:none;color:var(--muted);cursor:pointer;padding:2px;opacity:.4;transition:opacity .14s;flex-shrink:0;margin-top:-1px;outline:none}
+    .del:hover,.del:focus-visible{opacity:1}
+    .done-sep{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);padding:10px 0 2px}
+    .ph-day{text-align:center;padding:36px 20px;color:var(--muted);font-size:13px}
+    .sb{height:80px}
+    .fab{position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;background:var(--pri);color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 16px rgba(45,106,79,.45);display:flex;align-items:center;justify-content:center;z-index:80;outline:none;transition:transform .14s cubic-bezier(.34,1.56,.64,1)}
+    .fab:active{transform:scale(.9)}
+    .ov{position:fixed;inset:0;background:rgba(0,0,0,0);z-index:200;display:flex;align-items:flex-end;pointer-events:none;transition:background .22s}
+    .ov.open{background:rgba(0,0,0,.45);pointer-events:all}
+    .sheet{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:600px;margin:0 auto;transform:translateY(110%);transition:transform .28s cubic-bezier(.32,.72,0,1);box-shadow:0 -4px 30px rgba(0,0,0,.12)}
+    .ov.open .sheet{transform:translateY(0)}
+    .si{padding:8px 18px 36px}
+    .handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:10px auto 16px}
+    .mhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .mhdr h2{font-size:17px;font-weight:700}
+    .del-todo{background:none;border:none;color:#DC2626;font-size:13px;cursor:pointer;padding:4px 0;opacity:.7}
+    .del-todo:hover{opacity:1}
+    .field{margin-bottom:13px}
+    .field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:5px}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .field input[type=text],.field input[type=date],.field input[type=time]{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:10px;font-size:15px;color:var(--text);background:var(--bg);outline:none;-webkit-appearance:none;transition:border-color .14s}
+    .field input:focus{border-color:var(--pri)}
+    .agrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .ab{padding:9px 8px;border-radius:10px;border:2px solid var(--border);background:var(--bg);cursor:pointer;font-size:13px;font-weight:600;text-align:center;color:var(--text2);transition:all .12s}
+    .ab.sc{border-color:#1E40AF;background:#DBEAFE;color:#1E40AF}
+    .ab.sk{border-color:#9D174D;background:#FCE7F3;color:#9D174D}
+    .ab.sb2{border-color:#065F46;background:#D1FAE5;color:#065F46}
+    .ab.se{border-color:#92400E;background:#FEF3C7;color:#92400E}
+    .err{color:#DC2626;font-size:13px;margin-top:5px;min-height:18px}
+    .sbmt{width:100%;padding:14px;background:var(--pri);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px;transition:opacity .14s}
+    .sbmt:active{opacity:.8}
+    #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:999;flex-direction:column;gap:14px;font-size:14px;color:var(--muted)}
+    .spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--pri);border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+
+<div id="loading"><div class="spinner"></div><span>Verbinde…</span></div>
+
+<header class="hdr">
+  <h1>🎄 Weihnachtsplan 2026</h1>
+  <p class="hdr-sub" id="hdr-sub"></p>
+  <div class="prog"><div class="prog-f" id="prog" style="width:0%"></div></div>
+</header>
+<div class="sticky">
+  <div class="day-nav" id="day-nav"></div>
+  <div class="pf" id="pfilt">
+    <button class="chip on" data-f="alle">Alle</button>
+    <button class="chip" data-f="clemens">👨 Clemens</button>
+    <button class="chip" data-f="kathi">👩 Kathi</button>
+    <button class="chip" data-f="beide">👨‍👩‍👧 Wir beide</button>
+    <button class="chip" data-f="einer">🎲 Einer</button>
+  </div>
+</div>
+<div class="car" id="car"></div>
+<button class="fab" id="fab" aria-label="Aufgabe hinzufügen">+</button>
+
+<div class="ov" id="ov">
+  <div class="sheet"><div class="si">
+    <div class="handle"></div>
+    <div class="mhdr">
+      <h2 id="mh">Neue Aufgabe</h2>
+      <button class="del-todo" id="del-todo" style="display:none">Löschen</button>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Tag</label><input type="date" id="f-date" min="2026-12-17" max="2026-12-31"></div>
+      <div class="field"><label>Uhrzeit</label><input type="time" id="f-time"></div>
+    </div>
+    <div class="field"><label>Dauer</label><input type="text" id="f-dur" placeholder="z.B. 30 Min, 1,5 Std" maxlength="20" autocomplete="off"></div>
+    <div class="field"><label>Aufgabe</label><input type="text" id="f-title" placeholder="Was muss erledigt werden?" autocomplete="off" maxlength="120"></div>
+    <div class="field"><label>Zuständig</label>
+      <div class="agrid" id="agrid">
+        <button class="ab" data-a="clemens">👨 Clemens</button>
+        <button class="ab" data-a="kathi">👩 Kathi</button>
+        <button class="ab" data-a="beide">👨‍👩‍👧 Wir beide</button>
+        <button class="ab" data-a="einer">🎲 Einer von uns</button>
+      </div>
+    </div>
+    <div class="err" id="err"></div>
+    <button class="sbmt" id="sbmt">Hinzufügen ✓</button>
+  </div></div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js';
+import { getDatabase, ref, onValue, set, update, remove, push } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-database.js';
+
+// ⚠️ Firebase-Konfiguration — nach Firebase-Setup hier eintragen
+const firebaseConfig = {
+  apiKey: "HIER_API_KEY",
+  authDomain: "HIER_PROJEKT_ID.firebaseapp.com",
+  databaseURL: "https://HIER_PROJEKT_ID-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "HIER_PROJEKT_ID",
+  storageBucket: "HIER_PROJEKT_ID.firebasestorage.app",
+  messagingSenderId: "HIER_SENDER_ID",
+  appId: "HIER_APP_ID"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getDatabase(fbApp);
+const todosRef = ref(db, 'todos');
+
+// Seed-Daten — werden nur beim ersten Start (leere Datenbank) geladen
+const SEED = [
+  {id:'te17',title:'Abendessen mit Thomas',assignee:'clemens',date:'2026-12-17',done:false,createdAt:49},
+  {id:'te18',title:'Firmen-Weihnachtsfeier (Kathi)',assignee:'kathi',date:'2026-12-18',done:false,createdAt:50},
+  {id:'te19',title:'Orchesterprobe (Kathi)',assignee:'kathi',date:'2026-12-19',done:false,createdAt:51},
+  {id:'te19b',title:'Glühwein bei den Baumis',assignee:'beide',date:'2026-12-19',done:false,createdAt:52},
+  {id:'te21',title:'Stadionsingen (Clemens)',assignee:'clemens',date:'2026-12-21',done:false,createdAt:53},
+  {id:'m01',title:'Laugenteilchen formen (früh vor der Probe)',assignee:'clemens',date:'2026-12-19',duration:'1 Std',done:false,createdAt:1001},
+  {id:'m02',title:'Laugenteilchen backen',assignee:'clemens',date:'2026-12-19',duration:'45 Min',done:false,createdAt:1002},
+  {id:'m03',title:'Geschenke für Liz und Martin festlegen/bestellen',assignee:'beide',date:'2026-12-19',duration:'30 Min',done:false,createdAt:1003},
+  {id:'m04',title:'Geschenk für Tante Liz auf dem Weihnachtsmarkt suchen',assignee:'beide',date:'2026-12-20',done:false,createdAt:1004},
+  {id:'m05',title:'Einkaufsliste prüfen',assignee:'clemens',date:'2026-12-21',duration:'20 Min',done:false,createdAt:1005},
+  {id:'m06',title:'Geschenksäckchen nähen',assignee:'kathi',date:'2026-12-21',duration:'1,5 Std',done:false,createdAt:1006},
+  {id:'m07',title:'Sauerteig ansetzen',assignee:'clemens',date:'2026-12-21',duration:'10 Min',done:false,createdAt:1007},
+  {id:'m08',title:'Großeinkauf bei Metro, Aldi, Scheck in',assignee:'einer',date:'2026-12-22',duration:'3 Std',done:false,createdAt:1008},
+  {id:'m09',title:'Süßigkeiten für Praxis Dalheim kaufen',assignee:'einer',date:'2026-12-22',duration:'15 Min',done:false,createdAt:1009},
+  {id:'m10',title:'Fehlende Geschenke abholen oder kaufen',assignee:'clemens',date:'2026-12-22',duration:'1,5 Std',done:false,createdAt:1010},
+  {id:'m11',title:'Geschenk für Kathi besorgen',assignee:'clemens',date:'2026-12-22',duration:'30 Min',done:false,createdAt:1011},
+  {id:'m12',title:'Baum aufstellen',assignee:'beide',date:'2026-12-22',duration:'30 Min',done:false,createdAt:1012},
+  {id:'m13',title:'Geschenke einpacken (Teil 1)',assignee:'beide',date:'2026-12-22',duration:'1 Std',done:false,createdAt:1013},
+  {id:'m14',title:'Karten unterschreiben',assignee:'clemens',date:'2026-12-22',duration:'30 Min',done:false,createdAt:1014},
+  {id:'m15',title:'Sauerteig füttern',assignee:'clemens',date:'2026-12-22',duration:'5 Min',done:false,createdAt:1015},
+  {id:'m16',title:'Süßigkeitenglas zur Praxis Dalheim bringen',assignee:'einer',date:'2026-12-23',duration:'30 Min',done:false,createdAt:1016},
+  {id:'m17',title:'Frisches holen',assignee:'clemens',date:'2026-12-23',duration:'45 Min',done:false,createdAt:1017},
+  {id:'m18',title:'Veg. Gulasch kochen',assignee:'clemens',date:'2026-12-23',duration:'1,5 Std',done:false,createdAt:1018},
+  {id:'m19',title:'Vegetarische Lasagne schichten, kalt stellen',assignee:'clemens',date:'2026-12-23',duration:'1 Std',done:false,createdAt:1019},
+  {id:'m20',title:'Baum schmücken',assignee:'einer',date:'2026-12-23',duration:'1 Std',done:false,createdAt:1020},
+  {id:'m21',title:'Karten austragen',assignee:'clemens',date:'2026-12-23',duration:'1 Std',done:false,createdAt:1021},
+  {id:'m22',title:'Rosenkohl und Bohnen putzen',assignee:'clemens',date:'2026-12-23',duration:'45 Min',done:false,createdAt:1022},
+  {id:'m23',title:'Geschenke einpacken (Teil 2)',assignee:'beide',date:'2026-12-23',duration:'1 Std',done:false,createdAt:1023},
+  {id:'m24',title:'Laugenteilchen für den 24. formen',assignee:'clemens',date:'2026-12-23',duration:'1 Std',done:false,createdAt:1024},
+  {id:'m25',title:'Sauerteig füttern',assignee:'clemens',date:'2026-12-23',duration:'5 Min',done:false,createdAt:1025},
+  {id:'m26',title:'Rouladen beim Metzger abholen',assignee:'einer',date:'2026-12-24',duration:'30 Min',done:false,createdAt:1026},
+  {id:'m27',title:'Tiramisu machen',assignee:'clemens',date:'2026-12-24',duration:'45 Min',done:false,createdAt:1027},
+  {id:'m28',title:'Tisch decken, Stühle und Geschirr für den 26. zählen',assignee:'beide',date:'2026-12-24',duration:'45 Min',done:false,createdAt:1028},
+  {id:'m29',title:'Laugenteilchen backen',assignee:'clemens',date:'2026-12-24',duration:'30 Min',done:false,createdAt:1029},
+  {id:'m30',title:'Kirche 14 bis 19 Uhr',assignee:'beide',date:'2026-12-24',done:false,createdAt:1030},
+  {id:'m31',title:'Lasagne in den Ofen, Vorspeise, Bescherung, Eis',assignee:'beide',date:'2026-12-24',done:false,createdAt:1031},
+  {id:'m32',title:'Sauerteig füttern',assignee:'clemens',date:'2026-12-24',duration:'5 Min',done:false,createdAt:1032},
+  {id:'m33',title:'Rouladen schmoren',assignee:'clemens',date:'2026-12-25',duration:'3 Std',done:false,createdAt:1033},
+  {id:'m34',title:'Tische und Stühle für 17 richten',assignee:'beide',date:'2026-12-25',duration:'45 Min',done:false,createdAt:1034},
+  {id:'m35',title:'Tiramisu und Geschenke zur Schwiegerfamilie mitnehmen',assignee:'beide',date:'2026-12-25',done:false,createdAt:1035},
+  {id:'m36',title:'Sauerteig füttern',assignee:'clemens',date:'2026-12-25',duration:'5 Min',done:false,createdAt:1036},
+  {id:'m37',title:'Kirche 11 Uhr',assignee:'beide',date:'2026-12-26',done:false,createdAt:1037},
+  {id:'m38',title:'Rouladen und Gulasch aufwärmen, Beilagen kochen',assignee:'clemens',date:'2026-12-26',duration:'1,5 Std',done:false,createdAt:1038},
+  {id:'m39',title:'Sauerteig füttern',assignee:'clemens',date:'2026-12-26',duration:'5 Min',done:false,createdAt:1039},
+  {id:'m40',title:'Nudeln mit Saucen für 16 Sternsinger',assignee:'clemens',date:'2026-12-27',duration:'1,5 Std',done:false,createdAt:1040},
+  {id:'m41',title:'Sauerteig füttern',assignee:'clemens',date:'2026-12-27',duration:'5 Min',done:false,createdAt:1041},
+  {id:'m42',title:'Sauerteig füttern',assignee:'clemens',date:'2026-12-28',duration:'5 Min',done:false,createdAt:1042},
+  {id:'m43',title:'Sauerteig füttern',assignee:'clemens',date:'2026-12-29',duration:'5 Min',done:false,createdAt:1043},
+  {id:'m44',title:'Sauerteig füttern, Brotteig ansetzen',assignee:'clemens',date:'2026-12-30',duration:'30 Min',done:false,createdAt:1044},
+  {id:'m45',title:'Sauerteigbrot backen',assignee:'clemens',date:'2026-12-31',duration:'1,5 Std',done:false,createdAt:1045},
+];
+
+const DATES=Array.from({length:15},(_,i)=>{const d=new Date(2026,11,17+i);return d.toISOString().slice(0,10)});
+const TODAY=new Date().toISOString().slice(0,10);
+const AC={
+  clemens:{label:'Clemens',emoji:'👨',cls:'bc',sel:'sc',cc:'c-clemens'},
+  kathi:{label:'Kathi',emoji:'👩',cls:'bf',sel:'sk',cc:'c-kathi'},
+  frau:{label:'Kathi',emoji:'👩',cls:'bf',sel:'sk',cc:'c-kathi'},
+  beide:{label:'Wir beide',emoji:'👨‍👩‍👧',cls:'bg',sel:'sb2',cc:'c-beide'},
+  gemeinsam:{label:'Wir beide',emoji:'👨‍👩‍👧',cls:'bg',sel:'sb2',cc:'c-gemeinsam'},
+  einer:{label:'Einer von uns',emoji:'🎲',cls:'be',sel:'se',cc:'c-einer'},
+};
+function mf(a,f){if(f==='alle')return true;if(f==='kathi')return a==='kathi'||a==='frau';if(f==='beide')return a==='beide'||a==='gemeinsam';return a===f}
+function fl(date){const d=new Date(date+'T12:00:00');return d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})}
+function ll(date){const d=new Date(date+'T12:00:00');return d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function canonKey(a){if(a==='frau')return 'kathi';if(a==='gemeinsam')return 'beide';return a}
+
+let todos=[],filter='alle',selA=null,editId=null,curIdx=0;
+
+const dayNav=document.getElementById('day-nav');
+DATES.forEach((date,i)=>{
+  const b=document.createElement('button');
+  b.className='chip day-chip'+(date===TODAY?' today':'')+(i===0?' on':'');
+  b.dataset.i=i;b.textContent=fl(date);dayNav.appendChild(b);
+});
+
+const car=document.getElementById('car');
+DATES.forEach(date=>{
+  const p=document.createElement('div');
+  p.className='dpanel';p.id='p-'+date;
+  p.innerHTML=`<div class="phdr"><h2>${ll(date)}</h2><p class="pstats" id="s-${date}"></p></div><div class="tlist" id="l-${date}"></div><div class="sb"></div>`;
+  car.appendChild(p);
+});
+
+function card(t){
+  const a=AC[t.assignee]||AC.einer;
+  return`<div class="tcard ${a.cc||'c-einer'}${t.done?' done':''}" data-id="${t.id}"><button class="cb${t.done?' checked':''}" data-id="${t.id}" data-done="${t.done?1:0}"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="tbody" data-id="${t.id}"><div class="ttitle">${esc(t.title)}</div><div class="tmeta"><span class="badge ${a.cls}">${a.emoji} ${a.label}</span>${t.time?`<span class="dur">🕐 ${esc(t.time)} Uhr</span>`:''}${t.duration?`<span class="dur">⏱ ${esc(t.duration)}</span>`:''}</div></div><button class="del" data-id="${t.id}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`;
+}
+
+function renderDay(date){
+  const listEl=document.getElementById('l-'+date);
+  const statsEl=document.getElementById('s-'+date);
+  if(!listEl)return;
+  let items=todos.filter(t=>t.date===date&&mf(t.assignee,filter));
+  items.sort((a,b)=>a.done!==b.done?a.done?1:-1:(a.createdAt||0)-(b.createdAt||0));
+  const total=items.length,doneN=items.filter(t=>t.done).length;
+  if(statsEl)statsEl.textContent=total?`${doneN} von ${total} erledigt`:'';
+  if(!items.length){listEl.innerHTML='<div class="ph-day">Keine Aufgaben</div>';return;}
+  const undone=items.filter(t=>!t.done),done=items.filter(t=>t.done);
+  let html='';
+  undone.forEach(t=>html+=card(t));
+  if(done.length){if(undone.length)html+='<div class="done-sep">Erledigt</div>';done.forEach(t=>html+=card(t));}
+  listEl.innerHTML=html;
+  listEl.querySelectorAll('.cb').forEach(el=>el.addEventListener('click',e=>{
+    e.stopPropagation();
+    update(ref(db,'todos/'+el.dataset.id),{done:el.dataset.done!=='1'});
+  }));
+  listEl.querySelectorAll('.del').forEach(el=>el.addEventListener('click',e=>{
+    e.stopPropagation();
+    remove(ref(db,'todos/'+el.dataset.id));
+  }));
+  listEl.querySelectorAll('.tbody').forEach(el=>el.addEventListener('click',()=>{
+    const todo=todos.find(t=>t.id===el.dataset.id);
+    if(todo)openEdit(todo);
+  }));
+}
+
+function renderAll(){
+  const dated=todos.filter(t=>t.date);
+  const total=dated.length,doneN=dated.filter(t=>t.done).length;
+  document.getElementById('prog').style.width=(total?Math.round(doneN/total*100):0)+'%';
+  document.getElementById('hdr-sub').textContent=total?`${doneN} von ${total} erledigt`:'';
+  DATES.forEach(d=>renderDay(d));
+}
+
+// Firebase-Listener
+let seeded=false;
+onValue(todosRef,(snapshot)=>{
+  document.getElementById('loading').style.display='none';
+  if(!snapshot.exists()&&!seeded){
+    seeded=true;
+    const data={};
+    SEED.forEach(({id,...rest})=>{data[id]=rest;});
+    set(todosRef,data);
+    return;
+  }
+  todos=[];
+  if(snapshot.exists()){snapshot.forEach(c=>{todos.push({id:c.key,...c.val()});});}
+  renderAll();
+},(err)=>{
+  document.getElementById('loading').innerHTML='<p style="color:#DC2626;text-align:center;padding:20px;max-width:300px">Verbindung fehlgeschlagen.<br><small>Firebase-Konfiguration prüfen.</small></p>';
+});
+
+// Scroll-Sync
+let st;
+car.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const idx=Math.round(car.scrollLeft/car.clientWidth);if(idx!==curIdx){curIdx=idx;document.querySelectorAll('.day-chip').forEach((c,i)=>c.classList.toggle('on',i===idx));const chip=dayNav.children[idx];if(chip)chip.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}},60);},{passive:true});
+dayNav.addEventListener('click',e=>{const b=e.target.closest('.day-chip');if(!b)return;car.scrollTo({left:+b.dataset.i*car.clientWidth,behavior:'smooth'});});
+document.getElementById('pfilt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.classList.contains('day-chip'))return;filter=b.dataset.f;document.querySelectorAll('#pfilt .chip').forEach(c=>c.classList.toggle('on',c===b));renderAll();});
+
+// Modal
+const ov=document.getElementById('ov');
+const agrid=document.getElementById('agrid');
+const delBtn=document.getElementById('del-todo');
+
+function setAssignee(a){
+  selA=a;
+  agrid.querySelectorAll('.ab').forEach(x=>x.className='ab');
+  const ck=canonKey(a);
+  const btn=agrid.querySelector(`[data-a="${ck}"]`)||agrid.querySelector(`[data-a="${a}"]`);
+  if(btn)btn.classList.add(AC[a]?.sel||'se');
+}
+function cm(){ov.classList.remove('open');editId=null;}
+
+function openAdd(date){
+  editId=null;
+  document.getElementById('mh').textContent='Neue Aufgabe';
+  document.getElementById('f-date').value=date;
+  document.getElementById('f-title').value='';
+  document.getElementById('f-dur').value='';
+  document.getElementById('f-time').value='';
+  document.getElementById('err').textContent='';
+  document.getElementById('sbmt').textContent='Hinzufügen ✓';
+  delBtn.style.display='none';
+  selA=null;agrid.querySelectorAll('.ab').forEach(b=>b.className='ab');
+  ov.classList.add('open');
+  setTimeout(()=>document.getElementById('f-title').focus(),120);
+}
+
+function openEdit(todo){
+  editId=todo.id;
+  document.getElementById('mh').textContent='Aufgabe bearbeiten';
+  document.getElementById('f-date').value=todo.date||'';
+  document.getElementById('f-title').value=todo.title||'';
+  document.getElementById('f-dur').value=todo.duration||'';
+  document.getElementById('f-time').value=todo.time||'';
+  document.getElementById('err').textContent='';
+  document.getElementById('sbmt').textContent='Speichern ✓';
+  delBtn.style.display='';
+  setAssignee(todo.assignee||'einer');
+  ov.classList.add('open');
+  setTimeout(()=>document.getElementById('f-title').focus(),120);
+}
+
+document.getElementById('fab').addEventListener('click',()=>openAdd(DATES[curIdx]));
+ov.addEventListener('click',e=>{if(e.target===ov)cm();});
+delBtn.addEventListener('click',()=>{if(editId){remove(ref(db,'todos/'+editId));cm();}});
+agrid.addEventListener('click',e=>{const b=e.target.closest('.ab');if(!b)return;setAssignee(b.dataset.a);});
+
+document.getElementById('sbmt').addEventListener('click',async()=>{
+  const title=document.getElementById('f-title').value.trim();
+  const date=document.getElementById('f-date').value;
+  const dur=document.getElementById('f-dur').value.trim();
+  const time=document.getElementById('f-time').value;
+  const err=document.getElementById('err');
+  if(!title){err.textContent='Bitte gib eine Aufgabe ein.';document.getElementById('f-title').focus();return;}
+  if(!selA){err.textContent='Bitte wähle aus, wer zuständig ist.';return;}
+  err.textContent='';
+  const data={title,assignee:selA,date:date||null,time:time||null,duration:dur||null};
+  if(editId){
+    await update(ref(db,'todos/'+editId),data);
+  }else{
+    const newRef=push(todosRef);
+    await set(newRef,{...data,done:false,createdAt:Date.now()});
+  }
+  cm();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cm();if(e.key==='Enter'&&ov.classList.contains('open'))document.getElementById('sbmt').click();});
+</script>
+</body>
+</html>
