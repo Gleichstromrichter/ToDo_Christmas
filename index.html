@@ -23,6 +23,9 @@
     .chip{flex-shrink:0;padding:5px 11px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .14s}
     .chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
     .chip.today{font-weight:700}
+    .chip.past{opacity:.38}
+    .chip.past.on{opacity:1}
+    .day-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;background:#EF4444;color:#fff;border-radius:8px;font-size:10px;font-weight:700;padding:0 3px;margin-left:3px;vertical-align:middle;line-height:1}
     .car{flex:1;min-height:0;display:flex;overflow-x:scroll;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .car::-webkit-scrollbar{display:none}
     .dpanel{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;min-height:0}
@@ -240,6 +243,7 @@ DATES.forEach(date=>{
   p.innerHTML=`<div class="phdr"><h2>${ll(date)}</h2><p class="pstats" id="s-${date}"></p></div><div class="tlist" id="l-${date}"></div><div class="sb"></div>`;
   car.appendChild(p);
 });
+const todayIdx=DATES.indexOf(TODAY);if(todayIdx>0){setTimeout(()=>{car.scrollLeft=todayIdx*car.clientWidth;curIdx=todayIdx;document.querySelectorAll('.day-chip').forEach((c,i)=>c.classList.toggle('on',i===todayIdx));const chip=dayNav.children[todayIdx];if(chip)chip.scrollIntoView({block:'nearest',inline:'center'});},50);}
 
 function card(t){
   const a=AC[t.assignee]||AC.einer;
@@ -274,12 +278,21 @@ function renderDay(date){
   }));
 }
 
+function updateDayNav(){
+  DATES.forEach((date,i)=>{
+    const chip=dayNav.children[i];if(!chip)return;
+    chip.classList.toggle('past',date<TODAY);
+    let b=chip.querySelector('.day-badge');
+    if(date<TODAY){const n=todos.filter(t=>t.date===date&&!t.done).length;if(n>0){if(!b){b=document.createElement('span');b.className='day-badge';chip.appendChild(b);}b.textContent=n;}else if(b)b.remove();}else if(b)b.remove();
+  });
+}
 function renderAll(){
   const dated=todos.filter(t=>t.date);
   const total=dated.length,doneN=dated.filter(t=>t.done).length;
   document.getElementById('prog').style.width=(total?Math.round(doneN/total*100):0)+'%';
   document.getElementById('hdr-sub').textContent=total?`${doneN} von ${total} erledigt`:'';
   DATES.forEach(d=>renderDay(d));
+  updateDayNav();
 }
 
 // Firebase-Listener
