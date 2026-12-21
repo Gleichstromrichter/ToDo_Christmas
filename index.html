@@ -221,13 +221,13 @@ const AC={
   gemeinsam:{label:'Wir beide',emoji:'👨‍👩‍👧',cls:'bg',sel:'sb2',cc:'c-gemeinsam'},
   einer:{label:'Einer von uns',emoji:'🎲',cls:'be',sel:'se',cc:'c-einer'},
 };
-function mf(a,f){if(f==='alle')return true;if(f==='kathi')return a==='kathi'||a==='frau';if(f==='beide')return a==='beide'||a==='gemeinsam';return a===f}
+function mf(a,fs){if(fs.size===0)return true;if(fs.has('kathi')&&(a==='kathi'||a==='frau'))return true;if(fs.has('beide')&&(a==='beide'||a==='gemeinsam'))return true;return fs.has(a);}
 function fl(date){const d=new Date(date+'T12:00:00');return d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})}
 function ll(date){const d=new Date(date+'T12:00:00');return d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function canonKey(a){if(a==='frau')return 'kathi';if(a==='gemeinsam')return 'beide';return a}
 
-let todos=[],filter='alle',selA=null,editId=null,curIdx=0;
+let todos=[],filters=new Set(),selA=null,editId=null,curIdx=0;
 
 const dayNav=document.getElementById('day-nav');
 DATES.forEach((date,i)=>{
@@ -254,7 +254,7 @@ function renderDay(date){
   const listEl=document.getElementById('l-'+date);
   const statsEl=document.getElementById('s-'+date);
   if(!listEl)return;
-  let items=todos.filter(t=>t.date===date&&mf(t.assignee,filter));
+  let items=todos.filter(t=>t.date===date&&mf(t.assignee,filters));
   items.sort((a,b)=>a.done!==b.done?a.done?1:-1:(a.createdAt||0)-(b.createdAt||0));
   const total=items.length,doneN=items.filter(t=>t.done).length;
   if(statsEl)statsEl.textContent=total?`${doneN} von ${total} erledigt`:'';
@@ -317,7 +317,7 @@ onValue(todosRef,(snapshot)=>{
 let st;
 car.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const idx=Math.round(car.scrollLeft/car.clientWidth);if(idx!==curIdx){curIdx=idx;document.querySelectorAll('.day-chip').forEach((c,i)=>c.classList.toggle('on',i===idx));const chip=dayNav.children[idx];if(chip)chip.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}},60);},{passive:true});
 dayNav.addEventListener('click',e=>{const b=e.target.closest('.day-chip');if(!b)return;car.scrollTo({left:+b.dataset.i*car.clientWidth,behavior:'smooth'});});
-document.getElementById('pfilt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.classList.contains('day-chip'))return;filter=b.dataset.f;document.querySelectorAll('#pfilt .chip').forEach(c=>c.classList.toggle('on',c===b));renderAll();});
+document.getElementById('pfilt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.classList.contains('day-chip'))return;const f=b.dataset.f;if(f==='alle'){filters.clear();document.querySelectorAll('#pfilt .chip').forEach(c=>c.classList.toggle('on',c===b));}else{document.querySelector('#pfilt .chip[data-f="alle"]').classList.remove('on');if(filters.has(f)){filters.delete(f);b.classList.remove('on');}else{filters.add(f);b.classList.add('on');}if(filters.size===0)document.querySelector('#pfilt .chip[data-f="alle"]').classList.add('on');}renderAll();});
 
 // Modal
 const ov=document.getElementById('ov');
